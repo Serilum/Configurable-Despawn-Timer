@@ -1,14 +1,10 @@
 package com.serilum.configurabledespawntimer.mixin;
 
-import com.natamus.collective.functions.TaskFunctions;
 import com.serilum.configurabledespawntimer.config.ConfigHandler;
 import com.serilum.configurabledespawntimer.util.Reference;
 import com.serilum.configurabledespawntimer.util.Util;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.spongepowered.asm.mixin.Final;
@@ -25,24 +21,16 @@ public abstract class ItemEntityMixin {
 	@Shadow private static @Final int INFINITE_LIFETIME;
 	@Shadow private int age;
 
-	@Inject(method = "<init>(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;)V", at = @At(value = "TAIL"))
-	public void ItemEntity(EntityType<?> entityType, Level level, CallbackInfo ci) {
-		TaskFunctions.enqueueImmediateTask(level, () -> {
-			ItemEntity itemEntity = (ItemEntity)(Object)this;
-			if (shouldSetAge(itemEntity)) {
-				this.age = getAgeToSet(itemEntity);
-			}
-		}, true);
-	}
+	@Inject(method = "tick()V", at = @At(value = "HEAD"))
+	public void tickStart(CallbackInfo ci) {
+		ItemEntity itemEntity = (ItemEntity)(Object)this;
+		if (itemEntity.level().isClientSide()) {
+			return;
+		}
 
-	@Inject(method = "<init>(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/item/ItemStack;DDD)V", at = @At(value = "TAIL"))
-	public void ItemEntity(Level level, double x, double y, double z, ItemStack itemStack, double xd, double yd, double zd, CallbackInfo ci) {
-		TaskFunctions.enqueueImmediateTask(level, () -> {
-			ItemEntity itemEntity = (ItemEntity)(Object)this;
-			if (shouldSetAge(itemEntity)) {
-				this.age = getAgeToSet(itemEntity);
-			}
-		}, true);
+		if (shouldSetAge(itemEntity)) {
+			this.age = getAgeToSet(itemEntity);
+		}
 	}
 
 	@Inject(method = "tick()V", at = @At(value = "INVOKE_ASSIGN", target = "Lnet/minecraft/world/entity/item/ItemEntity;updateFluidInteraction()Z"))

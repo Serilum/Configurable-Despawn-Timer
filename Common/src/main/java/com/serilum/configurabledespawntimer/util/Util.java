@@ -1,5 +1,7 @@
 package com.serilum.configurabledespawntimer.util;
 
+import com.natamus.collective.config.DuskConfigFile;
+import com.natamus.collective.config.DuskConfigMod;
 import com.natamus.collective.functions.DataFunctions;
 import com.natamus.collective.functions.NumberFunctions;
 import com.serilum.configurabledespawntimer.data.Constants;
@@ -117,6 +119,10 @@ public class Util {
 
 			writer.close();
 		}
+	}
+
+	public static boolean reloadConfigFile() {
+		return DuskConfigFile.reload(DuskConfigMod.configMods.get(Reference.MOD_ID));
 	}
 
 	public static String getSpecificDespawnTimes() {
