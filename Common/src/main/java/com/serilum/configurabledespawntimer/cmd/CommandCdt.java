@@ -27,7 +27,12 @@ public class CommandCdt {
 			.then(Commands.literal("reload")
 			.executes((command) -> {
 				CommandSourceStack source = command.getSource();
-				
+
+				if (!Util.reloadConfigFile()) {
+					MessageFunctions.sendTranslatableMessage(source, "collective.configurabledespawntimer.message.somethingwentwrong", ChatFormatting.RED);
+					return 0;
+				}
+
 				try {
 					Util.loadItemConfig(source.getLevel());
 				} catch (Exception ex) {
