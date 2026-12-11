@@ -1,7 +1,7 @@
 package com.serilum.configurabledespawntimer;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.configurabledespawntimer.neoforge.config.IntegrateNeoForgeConfig;
 import com.serilum.configurabledespawntimer.neoforge.events.NeoForgeDespawnEvents;
 import com.serilum.configurabledespawntimer.util.Reference;

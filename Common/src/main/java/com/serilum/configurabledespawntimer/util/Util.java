@@ -1,9 +1,9 @@
 package com.serilum.configurabledespawntimer.util;
 
-import com.natamus.collective.config.DuskConfigFile;
-import com.natamus.collective.config.DuskConfigMod;
-import com.natamus.collective.functions.DataFunctions;
-import com.natamus.collective.functions.NumberFunctions;
+import com.serilum.collective.config.DuskConfigFile;
+import com.serilum.collective.config.DuskConfigMod;
+import com.serilum.collective.functions.DataFunctions;
+import com.serilum.collective.functions.NumberFunctions;
 import com.serilum.configurabledespawntimer.data.Constants;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;

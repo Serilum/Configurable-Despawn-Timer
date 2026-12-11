@@ -1,6 +1,6 @@
 package com.serilum.configurabledespawntimer.mixin;
 
-import com.natamus.collective.functions.TaskFunctions;
+import com.serilum.collective.functions.TaskFunctions;
 import com.serilum.configurabledespawntimer.config.ConfigHandler;
 import com.serilum.configurabledespawntimer.util.Reference;
 import net.minecraft.world.entity.EntityType;

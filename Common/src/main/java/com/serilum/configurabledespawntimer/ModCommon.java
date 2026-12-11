@@ -1,6 +1,6 @@
 package com.serilum.configurabledespawntimer;
 
-import com.natamus.collective.config.DuskConfigCustomFile;
+import com.serilum.collective.config.DuskConfigCustomFile;
 import com.serilum.configurabledespawntimer.config.ConfigHandler;
 import com.serilum.configurabledespawntimer.util.Reference;
 import com.serilum.configurabledespawntimer.util.Util;

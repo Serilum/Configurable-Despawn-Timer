@@ -1,6 +1,6 @@
 package com.serilum.configurabledespawntimer.forge.events;
 
-import com.natamus.collective.functions.WorldFunctions;
+import com.serilum.collective.functions.WorldFunctions;
 import com.serilum.configurabledespawntimer.cmd.CommandCdt;
 import com.serilum.configurabledespawntimer.events.DespawnEvents;
 import net.minecraft.server.level.ServerLevel;
